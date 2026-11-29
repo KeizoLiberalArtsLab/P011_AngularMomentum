@@ -1,0 +1,3 @@
+import assert from'node:assert/strict';import{initialMomentum,rotation,inertia}from'./physics.js';
+for(const rpm of [10,40,80]){const L=initialMomentum(.75,rpm);let previous=Infinity;for(let i=0;i<=100;i++){const s=rotation(i/100,L);assert.ok(Math.abs(s.I*s.omega-L)<1e-10);assert.ok(s.omega<=previous+1e-12);assert.ok(s.I>0);previous=s.omega;}assert.ok(Math.abs(rotation(.75,L).rpm-rpm)<1e-10);assert.ok(rotation(0,L).energy>rotation(1,L).energy);}
+assert.throws(()=>inertia(-.1));assert.throws(()=>inertia(1.1));console.log('Angular momentum conservation, monotonic inertia/speed, rpm conversion and energy change passed.');
